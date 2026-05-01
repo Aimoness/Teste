@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portal UBS - Acesso</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="./logo.png">
+
+<style>
+body{
+  background: linear-gradient(135deg,#e8f1fb,#f4f8fc);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 16px;
+  overflow-y:auto;
+}
+
+.login-container{
+  background:#fff;
+  padding:34px;
+  border-radius:16px;
+  box-shadow:0 8px 25px rgba(0,0,0,.08);
+  width:100%;
+  max-width:420px;
+  transition:all .25s ease;
+}
+
+.login-container.cadastro-ativo{
+  max-width:960px;
+}
+
+.titulo-sistema{
+  font-weight:700;
+  color:#1351B4;
+  font-size:30px;
+}
+
+.tipo-badge{
+  font-size:14px;
+  background:#e3f2fd;
+  padding:6px 14px;
+  border-radius:20px;
+  display:inline-block;
+}
+
+#areaCadastro h5{
+  text-align:left;
+  font-size:22px;
+  font-weight:700;
+  margin:20px 0 24px;
+  padding-bottom:10px;
+  border-bottom:1px solid #e5e7eb;
+}
+
+#areaLogin label,
+#areaCadastro label{
+  font-weight:600;
+  font-size:14px;
+  margin-bottom:5px;
+}
+
+.form-control{
+  height:46px;
+  border-radius:9px;
+  font-size:15px;
+}
+
+#areaCadastro .row{
+  align-items:end;
+}
+
+.campo-profissional{
+  display:none;
+}
+
+button{
+  height:46px;
+  border-radius:9px !important;
+  font-weight:700 !important;
+}
+
+.acoes-cadastro{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+  margin-top:26px;
+}
+
+.acoes-cadastro button{
+  width:160px;
+}
+
+@media(max-width:768px){
+  body{
+    padding:20px 12px;
+    align-items:flex-start;
+  }
+
+  .login-container,
+  .login-container.cadastro-ativo{
+    max-width:100%;
+    padding:24px;
+  }
+
+  .titulo-sistema{
+    font-size:26px;
+  }
+
+  #areaCadastro h5{
+    font-size:20px;
+    text-align:center;
+  }
+
+  .acoes-cadastro{
+    flex-direction:column;
+  }
+
+  .acoes-cadastro button{
+    width:100%;
+  }
+}
+</style>
+</head>
+
+<body class="login-page">
+
+<div id="mensagem"></div>
+
+<script>
+const tipo = localStorage.getItem("tipoEscolhido");
+
+if (!tipo) {
+  window.location.href = "home.html";
+}
+</script>
+
+<div class="login-container">
+
+  <h4 class="text-center titulo-sistema">Portal da UBS</h4>
+
+  <p class="text-center mb-3">
+    <span class="tipo-badge" id="tipoEscolhidoTxt"></span>
+  </p>
+
+  <!-- LOGIN -->
+  <div id="areaLogin">
+
+    <div class="mb-3">
+      <label class="form-label">CPF</label>
+      <input 
+        id="cpf" 
+        class="form-control"
+        placeholder="000.000.000-00"
+        maxlength="14"
+        inputmode="numeric"
+        oninput="mascaraCPF(this)">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Senha</label>
+      <input 
+        id="senha" 
+        type="password" 
+        class="form-control" 
+        placeholder="Digite sua senha">
+    </div>
+
+    <button class="btn btn-primary w-100 mb-2" onclick="login()">
+      Entrar
+    </button>
+
+    <button class="btn btn-outline-primary w-100" onclick="mostrarCadastro()">
+      Primeiro acesso
+    </button>
+
+  </div>
+
+  <!-- CADASTRO -->
+  <div id="areaCadastro" style="display:none">
+
+    <h5 id="tituloCadastro" class="text-primary">Dados do Cadastro</h5>
+
+    <div class="row g-3">
+
+      <!-- CAMPOS COMUNS -->
+      <div class="col-md-6">
+        <label>Nome Completo</label>
+        <input id="nomeCadastro" class="form-control">
+      </div>
+
+      <div class="col-md-3">
+        <label>CPF</label>
+        <input 
+          id="cpfCadastro" 
+          class="form-control" 
+          maxlength="14"
+          inputmode="numeric"
+          oninput="mascaraCPF(this)">
+      </div>
+
+      <div class="col-md-3">
+        <label>Telefone</label>
+        <input id="telefoneCadastro" class="form-control">
+      </div>
+
+      <!-- CAMPOS DO PROFISSIONAL -->
+      <div class="col-md-4 campo-profissional">
+        <label>Cargo/Função</label>
+        <input 
+          id="cargoProfissionalCadastro" 
+          class="form-control" 
+          placeholder="Ex: Enfermeiro(a)">
+      </div>
+
+      <div class="col-md-4 campo-profissional">
+        <label>Registro Profissional</label>
+        <input 
+          id="registroProfissionalCadastro" 
+          class="form-control" 
+          placeholder="Ex: COREN, CRM">
+      </div>
+
+      <div class="col-md-4 campo-profissional">
+        <label>Unidade de Atendimento</label>
+        <input 
+          id="unidadeCadastro" 
+          class="form-control" 
+          placeholder="Ex: UBS Centro">
+      </div>
+
+      <!-- CAMPOS DO PACIENTE -->
+      <div class="col-md-3 campo-paciente">
+        <label>Sexo</label>
+        <input id="sexoCadastro" class="form-control" placeholder="Masculino ou Feminino">
+      </div>
+
+      <div class="col-md-3 campo-paciente">
+        <label>Estado Civil</label>
+        <input id="estadoCivilCadastro" class="form-control">
+      </div>
+
+      <div class="col-md-3 campo-paciente">
+        <label>Data Nascimento</label>
+        <input id="dataCadastro" type="date" class="form-control">
+      </div>
+
+      <div class="col-md-3 campo-paciente">
+        <label>Nacionalidade</label>
+        <input id="nacionalidadeCadastro" class="form-control">
+      </div>
+
+      <div class="col-md-3 campo-paciente">
+        <label>Estado Nasc.</label>
+        <input id="estadoNascCadastro" class="form-control">
+      </div>
+
+      <div class="col-md-3 campo-paciente">
+        <label>Cidade Nasc.</label>
+        <input id="cidadeNascCadastro" class="form-control">
+      </div>
+
+      <div class="col-md-3 campo-paciente">
+        <label>CEP</label>
+        <input id="cepCadastro" class="form-control">
+      </div>
+
+      <div class="col-md-3 campo-paciente">
+        <label>Estado</label>
+        <input id="estadoCadastro" class="form-control">
+      </div>
+
+      <div class="col-md-3 campo-paciente">
+        <label>Cidade</label>
+        <input id="cidadeCadastro" class="form-control">
+      </div>
+
+      <div class="col-md-3 campo-paciente">
+        <label>Bairro</label>
+        <input id="bairroCadastro" class="form-control">
+      </div>
+
+      <div class="col-md-6 campo-paciente">
+        <label>Logradouro (Rua)</label>
+        <input id="ruaCadastro" class="form-control">
+      </div>
+
+      <div class="col-md-2 campo-paciente">
+        <label>Número</label>
+        <input id="numeroCadastro" class="form-control">
+      </div>
+
+      <div class="col-md-4 campo-paciente">
+        <label>Complemento</label>
+        <input id="complementoCadastro" class="form-control">
+      </div>
+
+      <!-- SENHA -->
+      <div class="col-md-6">
+        <label>Senha</label>
+        <input id="senhaCadastro" type="password" class="form-control">
+      </div>
+
+    </div>
+
+    <div class="acoes-cadastro">
+      <button class="btn btn-outline-secondary" onclick="voltarLogin()">
+        Voltar
+      </button>
+
+      <button class="btn btn-success" onclick="cadastrar()">
+        Criar conta
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+const t = localStorage.getItem("tipoEscolhido");
+
+const tipoTexto = document.getElementById("tipoEscolhidoTxt");
+
+if (tipoTexto) {
+  tipoTexto.innerText =
+    "Acesso como: " + (t === "profissional" ? "Profissional" : "Paciente");
+}
+
+if (typeof configurarCadastroPorPerfil === "function") {
+  configurarCadastroPorPerfil();
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+
+</body>
+</html>
